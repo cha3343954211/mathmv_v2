@@ -1,0 +1,13 @@
+{
+  "video": "build/ep16_labeled.mp4",
+  "out": "out/ep16_camera.mp4",
+  "mix_wav": "build/mix_ep16.wav",
+  "voice": [],
+  "events": "build/ep16_events.json",
+  "bgm_gain": 0.12,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.35,
+  "fade_out": 0.55
+}

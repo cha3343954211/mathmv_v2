@@ -1,0 +1,34 @@
+{
+  "video": "media/videos/ep15_cinematic/1080p30/Ep15Cinematic.mp4",
+  "out": "out/ep15_cinematic.mp4",
+  "mix_wav": "build/mix_ep15.wav",
+  "voice": [
+    {
+      "file": "build\\vo_ep15\\b01.mp3",
+      "at": 1.15
+    },
+    {
+      "file": "build\\vo_ep15\\b02.mp3",
+      "at": 5.252
+    },
+    {
+      "file": "build\\vo_ep15\\b03.mp3",
+      "at": 11.166
+    },
+    {
+      "file": "build\\vo_ep15\\b04.mp3",
+      "at": 15.748
+    },
+    {
+      "file": "build\\vo_ep15\\b05.mp3",
+      "at": 22.914
+    }
+  ],
+  "events": "build/ep15_events.json",
+  "bgm_gain": 0.16,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.8,
+  "fade_out": 1.2
+}

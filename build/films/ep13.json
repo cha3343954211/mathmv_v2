@@ -1,0 +1,30 @@
+{
+  "video": "media/videos/ep13_surface/1080p30/Ep13Surface.mp4",
+  "out": "out/ep13_surface.mp4",
+  "mix_wav": "build/mix_ep13.wav",
+  "voice": [
+    {
+      "file": "build\\vo_ep13\\b01.mp3",
+      "at": 0.65
+    },
+    {
+      "file": "build\\vo_ep13\\b02.mp3",
+      "at": 3.534
+    },
+    {
+      "file": "build\\vo_ep13\\b03.mp3",
+      "at": 10.154
+    },
+    {
+      "file": "build\\vo_ep13\\b04.mp3",
+      "at": 16.614
+    }
+  ],
+  "events": "build/ep13_events.json",
+  "bgm_gain": 0.09,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.3,
+  "fade_out": 0.45
+}

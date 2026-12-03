@@ -1,0 +1,57 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-6%",
+  "pitch": "-2Hz",
+  "lead": 0.25,
+  "tail": 0.45,
+  "preroll": 0.3,
+  "post": 1.2,
+  "total": 33.04,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "一除以七，除不尽。",
+      "file": "build\\vo_ep08\\b01.mp3",
+      "vo": 3.024,
+      "start": 0.3,
+      "dur": 3.724,
+      "speech_at": 0.55
+    },
+    {
+      "id": "b02",
+      "text": "每写一位，就把余数乘十，再除以七。",
+      "file": "build\\vo_ep08\\b02.mp3",
+      "vo": 4.68,
+      "start": 4.024,
+      "dur": 5.38,
+      "speech_at": 4.274
+    },
+    {
+      "id": "b03",
+      "text": "余数这样走：三、二、六、四、五，又回到一。",
+      "file": "build\\vo_ep08\\b03.mp3",
+      "vo": 6.888,
+      "start": 9.404,
+      "dur": 8.588,
+      "speech_at": 9.654
+    },
+    {
+      "id": "b04",
+      "text": "余数一旦回头，商就开始重复。",
+      "file": "build\\vo_ep08\\b04.mp3",
+      "vo": 4.392,
+      "start": 17.992,
+      "dur": 5.092,
+      "speech_at": 18.242
+    },
+    {
+      "id": "b05",
+      "text": "循环节是 142857，六位，然后重来一次。",
+      "file": "build\\vo_ep08\\b05.mp3",
+      "vo": 6.456,
+      "start": 23.084,
+      "dur": 8.756,
+      "speech_at": 23.334
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "video": "media/videos/ep09_props/1080p30/Ep09Props.mp4",
+  "out": "out/ep09_props.mp4",
+  "mix_wav": "build/mix_ep09.wav",
+  "voice": [
+    {
+      "file": "build\\vo_ep09\\b01.mp3",
+      "at": 0.55
+    },
+    {
+      "file": "build\\vo_ep09\\b02.mp3",
+      "at": 4.562
+    },
+    {
+      "file": "build\\vo_ep09\\b03.mp3",
+      "at": 8.694
+    },
+    {
+      "file": "build\\vo_ep09\\b04.mp3",
+      "at": 14.154
+    },
+    {
+      "file": "build\\vo_ep09\\b05.mp3",
+      "at": 17.182
+    },
+    {
+      "file": "build\\vo_ep09\\b06.mp3",
+      "at": 23.346
+    }
+  ],
+  "events": "build/ep09_events.json",
+  "bgm_gain": 0.09,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.3,
+  "fade_out": 0.0
+}

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Manim 渲染缓存与中间产物
+media/
+build/vo*/
+build/mix*.wav
+build/_shot_*.png
+build/_site_check.js
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini

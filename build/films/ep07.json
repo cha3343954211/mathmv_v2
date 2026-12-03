@@ -1,0 +1,13 @@
+{
+  "video": "media/videos/ep07_vertical/1920p30/Ep07Vertical.mp4",
+  "out": "out/ep07_vertical.mp4",
+  "mix_wav": "build/mix_ep07.wav",
+  "voice": [],
+  "events": "build/ep07_events.json",
+  "bgm_gain": 0.11,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.25,
+  "fade_out": 0.45
+}

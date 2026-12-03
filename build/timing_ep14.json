@@ -1,0 +1,57 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-1%",
+  "pitch": "-2Hz",
+  "lead": 0.2,
+  "tail": 0.4,
+  "preroll": 0.25,
+  "post": 1.1,
+  "total": 29.758,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "解这个方程。",
+      "file": "build\\vo_ep14\\b01.mp3",
+      "vo": 1.968,
+      "start": 0.25,
+      "dur": 2.568,
+      "speech_at": 0.45
+    },
+    {
+      "id": "b02",
+      "text": "先试因式分解：找两个数，加起来是五，乘起来是六。",
+      "file": "build\\vo_ep14\\b02.mp3",
+      "vo": 5.568,
+      "start": 2.818,
+      "dur": 6.768,
+      "speech_at": 3.018
+    },
+    {
+      "id": "b03",
+      "text": "二和三正好：x 减二，乘 x 减三，等于零。",
+      "file": "build\\vo_ep14\\b03.mp3",
+      "vo": 5.568,
+      "start": 9.586,
+      "dur": 6.968,
+      "speech_at": 9.786
+    },
+    {
+      "id": "b04",
+      "text": "换一条路，用判别式：二十五减二十四，等于一。",
+      "file": "build\\vo_ep14\\b04.mp3",
+      "vo": 5.328,
+      "start": 16.554,
+      "dur": 5.928,
+      "speech_at": 16.754
+    },
+    {
+      "id": "b05",
+      "text": "两边的答案一样：x 等于二，或者三。",
+      "file": "build\\vo_ep14\\b05.mp3",
+      "vo": 4.176,
+      "start": 22.482,
+      "dur": 6.176,
+      "speech_at": 22.682
+    }
+  ]
+}

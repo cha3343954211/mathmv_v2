@@ -1,0 +1,34 @@
+{
+  "video": "media/videos/ep14_tablet/1080p30/Ep14Tablet.mp4",
+  "out": "out/ep14_tablet.mp4",
+  "mix_wav": "build/mix_ep14.wav",
+  "voice": [
+    {
+      "file": "build\\vo_ep14\\b01.mp3",
+      "at": 0.45
+    },
+    {
+      "file": "build\\vo_ep14\\b02.mp3",
+      "at": 3.018
+    },
+    {
+      "file": "build\\vo_ep14\\b03.mp3",
+      "at": 9.786
+    },
+    {
+      "file": "build\\vo_ep14\\b04.mp3",
+      "at": 16.754
+    },
+    {
+      "file": "build\\vo_ep14\\b05.mp3",
+      "at": 22.682
+    }
+  ],
+  "events": "build/ep14_events.json",
+  "bgm_gain": 0.09,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.3,
+  "fade_out": 0.0
+}

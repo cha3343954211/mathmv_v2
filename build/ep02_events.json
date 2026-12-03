@@ -1,0 +1,59 @@
+{
+  "events": [
+    {
+      "kind": "pen",
+      "t": 1.9,
+      "note": ""
+    },
+    {
+      "kind": "cut",
+      "t": 7.0,
+      "note": "8"
+    },
+    {
+      "kind": "slide",
+      "t": 12.317,
+      "note": "comb8"
+    },
+    {
+      "kind": "pen",
+      "t": 16.017,
+      "note": ""
+    },
+    {
+      "kind": "slide",
+      "t": 16.383,
+      "note": "comb16"
+    },
+    {
+      "kind": "slide",
+      "t": 18.917,
+      "note": "comb32"
+    },
+    {
+      "kind": "slide",
+      "t": 21.45,
+      "note": "comb64"
+    },
+    {
+      "kind": "silent_start",
+      "t": 24.917,
+      "note": ""
+    },
+    {
+      "kind": "silent_end",
+      "t": 28.117,
+      "note": ""
+    },
+    {
+      "kind": "slide",
+      "t": 28.483,
+      "note": "back8"
+    },
+    {
+      "kind": "slide",
+      "t": 31.083,
+      "note": "roll"
+    }
+  ]
+}

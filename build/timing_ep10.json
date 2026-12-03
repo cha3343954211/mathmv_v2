@@ -1,0 +1,57 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+2%",
+  "pitch": "-1Hz",
+  "lead": 0.22,
+  "tail": 0.4,
+  "preroll": 0.25,
+  "post": 1.1,
+  "total": 25.87,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "偶数和自然数，哪个多？",
+      "file": "build\\vo_ep10\\b01.mp3",
+      "vo": 3.048,
+      "start": 0.25,
+      "dur": 3.668,
+      "speech_at": 0.47
+    },
+    {
+      "id": "b02",
+      "text": "偶数只是一半，直觉说自然数更多。",
+      "file": "build\\vo_ep10\\b02.mp3",
+      "vo": 4.272,
+      "start": 3.918,
+      "dur": 4.892,
+      "speech_at": 4.138
+    },
+    {
+      "id": "b03",
+      "text": "那就配对：一配二，二配四，三配六。",
+      "file": "build\\vo_ep10\\b03.mp3",
+      "vo": 4.488,
+      "start": 8.81,
+      "dur": 5.808,
+      "speech_at": 9.03
+    },
+    {
+      "id": "b04",
+      "text": "每个自然数都有搭档，谁也没剩下。",
+      "file": "build\\vo_ep10\\b04.mp3",
+      "vo": 3.768,
+      "start": 14.618,
+      "dur": 4.388,
+      "speech_at": 14.838
+    },
+    {
+      "id": "b05",
+      "text": "所以它们一样多——这叫一一对应。",
+      "file": "build\\vo_ep10\\b05.mp3",
+      "vo": 3.744,
+      "start": 19.006,
+      "dur": 5.764,
+      "speech_at": 19.226
+    }
+  ]
+}

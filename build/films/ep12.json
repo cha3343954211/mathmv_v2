@@ -1,0 +1,30 @@
+{
+  "video": "media/videos/ep12_lightboard/1080p30/Ep12Lightboard.mp4",
+  "out": "out/ep12_lightboard.mp4",
+  "mix_wav": "build/mix_ep12.wav",
+  "voice": [
+    {
+      "file": "build\\vo_ep12\\b01.mp3",
+      "at": 0.55
+    },
+    {
+      "file": "build\\vo_ep12\\b02.mp3",
+      "at": 6.026
+    },
+    {
+      "file": "build\\vo_ep12\\b03.mp3",
+      "at": 11.51
+    },
+    {
+      "file": "build\\vo_ep12\\b04.mp3",
+      "at": 17.814
+    }
+  ],
+  "events": "build/ep12_events.json",
+  "bgm_gain": 0.09,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.35,
+  "fade_out": 0.55
+}

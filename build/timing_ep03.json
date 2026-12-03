@@ -1,0 +1,66 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-5%",
+  "pitch": "-2Hz",
+  "lead": 0.25,
+  "tail": 0.45,
+  "preroll": 0.3,
+  "post": 1.2,
+  "total": 35.404,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "一个点，绕着圆周匀速走。",
+      "file": "build\\vo_ep03\\b01.mp3",
+      "vo": 3.384,
+      "start": 0.3,
+      "dur": 4.084,
+      "speech_at": 0.55
+    },
+    {
+      "id": "b02",
+      "text": "只看它的高度。把每一刻的高度，向右排开。",
+      "file": "build\\vo_ep03\\b02.mp3",
+      "vo": 5.016,
+      "start": 4.384,
+      "dur": 5.716,
+      "speech_at": 4.634
+    },
+    {
+      "id": "b03",
+      "text": "圆上的匀速，摊平之后，就成了这条波。",
+      "file": "build\\vo_ep03\\b03.mp3",
+      "vo": 4.512,
+      "start": 10.1,
+      "dur": 6.512,
+      "speech_at": 10.35
+    },
+    {
+      "id": "b04",
+      "text": "转得越快，同样的时间里，波就越密。",
+      "file": "build\\vo_ep03\\b04.mp3",
+      "vo": 4.296,
+      "start": 16.612,
+      "dur": 4.996,
+      "speech_at": 16.862
+    },
+    {
+      "id": "b05",
+      "text": "圆越大，波就越高。",
+      "file": "build\\vo_ep03\\b05.mp3",
+      "vo": 2.88,
+      "start": 21.608,
+      "dur": 4.28,
+      "speech_at": 21.858
+    },
+    {
+      "id": "b06",
+      "text": "同一个运动，两种读法：一个是循环，一个是一段波形。",
+      "file": "build\\vo_ep03\\b06.mp3",
+      "vo": 6.216,
+      "start": 25.888,
+      "dur": 8.316,
+      "speech_at": 26.138
+    }
+  ]
+}

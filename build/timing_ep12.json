@@ -1,0 +1,48 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-4%",
+  "pitch": "-2Hz",
+  "lead": 0.25,
+  "tail": 0.45,
+  "preroll": 0.3,
+  "post": 1.2,
+  "total": 27.176,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "把 x 方加 6x 加 5，配成完全平方。",
+      "file": "build\\vo_ep12\\b01.mp3",
+      "vo": 4.776,
+      "start": 0.3,
+      "dur": 5.476,
+      "speech_at": 0.55
+    },
+    {
+      "id": "b02",
+      "text": "先补上 9，再减掉 9——式子的值不变。",
+      "file": "build\\vo_ep12\\b02.mp3",
+      "vo": 3.984,
+      "start": 5.776,
+      "dur": 5.484,
+      "speech_at": 6.026
+    },
+    {
+      "id": "b03",
+      "text": "前三项收成 x 加 3 的平方，剩下减 4。",
+      "file": "build\\vo_ep12\\b03.mp3",
+      "vo": 4.704,
+      "start": 11.26,
+      "dur": 6.304,
+      "speech_at": 11.51
+    },
+    {
+      "id": "b04",
+      "text": "所以顶点在负 3，负 4。配方就是补一个、还一个。",
+      "file": "build\\vo_ep12\\b04.mp3",
+      "vo": 6.312,
+      "start": 17.564,
+      "dur": 8.412,
+      "speech_at": 17.814
+    }
+  ]
+}

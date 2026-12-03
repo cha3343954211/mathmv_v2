@@ -1,0 +1,18 @@
+{
+  "video": "media/videos/ep04_parameter/1080p30/Ep04Parameter.mp4",
+  "out": "out/ep04_parameter.mp4",
+  "mix_wav": "build/mix_ep04.wav",
+  "voice": [],
+  "events": "build/ep04_events.json",
+  "bgm_gain": 0.15,
+  "bgm_silence": [
+    [
+      8.600000000000001,
+      12.200000000000001
+    ]
+  ],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.4,
+  "fade_out": 0.6
+}

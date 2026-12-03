@@ -1,0 +1,34 @@
+{
+  "video": "media/videos/ep11_branch/1080p30/Ep11Branch.mp4",
+  "out": "out/ep11_branch.mp4",
+  "mix_wav": "build/mix_ep11.wav",
+  "voice": [
+    {
+      "file": "build\\vo_ep11\\b01.mp3",
+      "at": 0.47
+    },
+    {
+      "file": "build\\vo_ep11\\b02.mp3",
+      "at": 4.134
+    },
+    {
+      "file": "build\\vo_ep11\\b03.mp3",
+      "at": 7.846
+    },
+    {
+      "file": "build\\vo_ep11\\b04.mp3",
+      "at": 12.622
+    },
+    {
+      "file": "build\\vo_ep11\\b05.mp3",
+      "at": 19.23
+    }
+  ],
+  "events": "build/ep11_events.json",
+  "bgm_gain": 0.1,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.3,
+  "fade_out": 0.45
+}

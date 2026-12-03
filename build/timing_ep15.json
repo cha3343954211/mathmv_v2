@@ -1,0 +1,57 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-8%",
+  "pitch": "-4Hz",
+  "lead": 0.55,
+  "tail": 0.6,
+  "preroll": 0.6,
+  "post": 1.8,
+  "total": 33.338,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "这家旅馆，客满了。",
+      "file": "build\\vo_ep15\\b01.mp3",
+      "vo": 2.952,
+      "start": 0.6,
+      "dur": 4.102,
+      "speech_at": 1.15
+    },
+    {
+      "id": "b02",
+      "text": "每个房间都住了人，一间不剩。",
+      "file": "build\\vo_ep15\\b02.mp3",
+      "vo": 3.864,
+      "start": 4.702,
+      "dur": 5.914,
+      "speech_at": 5.252
+    },
+    {
+      "id": "b03",
+      "text": "可老板说：还能再住一位。",
+      "file": "build\\vo_ep15\\b03.mp3",
+      "vo": 3.432,
+      "start": 10.616,
+      "dur": 4.582,
+      "speech_at": 11.166
+    },
+    {
+      "id": "b04",
+      "text": "他把一号房的客人挪到二号，二号挪到三号。",
+      "file": "build\\vo_ep15\\b04.mp3",
+      "vo": 5.016,
+      "start": 15.198,
+      "dur": 7.166,
+      "speech_at": 15.748
+    },
+    {
+      "id": "b05",
+      "text": "第一间空了出来。无限，不是很大，是没有尽头。",
+      "file": "build\\vo_ep15\\b05.mp3",
+      "vo": 6.024,
+      "start": 22.364,
+      "dur": 9.174,
+      "speech_at": 22.914
+    }
+  ]
+}

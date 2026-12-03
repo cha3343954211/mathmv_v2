@@ -1,0 +1,57 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-4%",
+  "pitch": "-2Hz",
+  "lead": 0.3,
+  "tail": 0.5,
+  "preroll": 0.4,
+  "post": 1.4,
+  "total": 29.576,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "一条割线，穿过抛物线上两个点。",
+      "file": "build\\vo_ep17\\b01.mp3",
+      "vo": 3.648,
+      "start": 0.4,
+      "dur": 4.448,
+      "speech_at": 0.7
+    },
+    {
+      "id": "b02",
+      "text": "让右边那个点，一点一点靠近。",
+      "file": "build\\vo_ep17\\b02.mp3",
+      "vo": 3.456,
+      "start": 4.848,
+      "dur": 5.056,
+      "speech_at": 5.148
+    },
+    {
+      "id": "b03",
+      "text": "割线转起来了，越来越像切线。",
+      "file": "build\\vo_ep17\\b03.mp3",
+      "vo": 3.528,
+      "start": 9.904,
+      "dur": 5.328,
+      "speech_at": 10.204
+    },
+    {
+      "id": "b04",
+      "text": "距离趋于零的时候，它就是切线——斜率二。",
+      "file": "build\\vo_ep17\\b04.mp3",
+      "vo": 4.608,
+      "start": 15.232,
+      "dur": 7.008,
+      "speech_at": 15.532
+    },
+    {
+      "id": "b05",
+      "text": "整个镜头没有切，观众的眼睛一直在同一个点上。",
+      "file": "build\\vo_ep17\\b05.mp3",
+      "vo": 5.136,
+      "start": 22.24,
+      "dur": 5.936,
+      "speech_at": 22.54
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "video": "media/videos/ep06_whiteboard/1080p30/Ep06Whiteboard.mp4",
+  "out": "out/ep06_whiteboard.mp4",
+  "mix_wav": "build/mix_ep06.wav",
+  "voice": [
+    {
+      "file": "build\\vo_ep06\\b01.mp3",
+      "at": 0.6
+    },
+    {
+      "file": "build\\vo_ep06\\b02.mp3",
+      "at": 5.788
+    },
+    {
+      "file": "build\\vo_ep06\\b03.mp3",
+      "at": 10.64
+    },
+    {
+      "file": "build\\vo_ep06\\b04.mp3",
+      "at": 16.404
+    },
+    {
+      "file": "build\\vo_ep06\\b05.mp3",
+      "at": 22.152
+    },
+    {
+      "file": "build\\vo_ep06\\b06.mp3",
+      "at": 28.468
+    }
+  ],
+  "bgm_gain": 0.12,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.0,
+  "fade_out": 0.0
+}

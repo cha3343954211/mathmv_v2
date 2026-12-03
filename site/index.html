@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mathmv · 16 种数学视频样式 · 复制即用的 Prompt</title>
+<style>
+  :root{
+    --bg:#0b0d11; --bg2:#11151b; --card:#151a22; --line:#242c38;
+    --ink:#eef2f7; --dim:#8b97a8; --gold:#f2c94c; --cyan:#56ccf2; --green:#6fcf97;
+    --red:#eb5757;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+  header{padding:60px 0 26px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+  h1{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:54px;line-height:1.08;
+     margin:14px 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--gold)}
+  .sub{color:var(--dim);font-size:16px;line-height:1.75;max-width:820px}
+  .install{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .install code{background:#141a22;border:1px solid var(--line);color:#9fb0c6;
+    padding:7px 11px;border-radius:8px;font-size:12.5px}
+  .steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .steps span{font-size:12.5px;color:var(--dim);border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px}
+  .steps b{color:var(--gold);font-weight:600;margin-right:6px}
+  .stats{display:flex;gap:40px;margin-top:26px;flex-wrap:wrap}
+  .stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}
+  .stat span{font-size:12px;color:var(--dim);letter-spacing:.12em}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(11,13,17,.94);
+       backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar .inner{display:flex;gap:14px;align-items:center;padding:13px 0;flex-wrap:wrap}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--dim);
+        padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;transition:.18s}
+  .chip:hover{color:var(--ink);border-color:#3a4658}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#0b0d11;border-color:var(--ink)}
+  .grow{flex:1}
+  input[type=search]{background:var(--card);border:1px solid var(--line);color:var(--ink);
+    padding:8px 14px;border-radius:10px;font-size:14px;min-width:210px;outline:none}
+  input[type=search]:focus{border-color:#3f7fd4}
+  main{padding:32px 0 80px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+        cursor:pointer;transition:transform .18s ease,border-color .18s,box-shadow .18s;
+        display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-3px);border-color:#3a4658;
+              box-shadow:0 18px 40px -20px rgba(0,0,0,.9)}
+  .thumb{position:relative;aspect-ratio:16/9;background:#05070a;overflow:hidden}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;
+             filter:saturate(1.02) contrast(1.02);z-index:0}
+  .badge{position:absolute;z-index:2;top:10px;left:10px;background:rgba(8,10,14,.82);
+         border:1px solid var(--line);color:var(--gold);font-size:12px;letter-spacing:.1em;
+         padding:4px 9px;border-radius:8px}
+  .cost{position:absolute;z-index:2;top:10px;right:10px;font-size:11px;padding:4px 9px;border-radius:8px;
+        background:rgba(8,10,14,.82);border:1px solid var(--line);color:var(--dim)}
+  .cost.low{color:var(--green)} .cost.mid{color:var(--gold)} .cost.high{color:var(--red)}
+  .card .thumb::after{content:"复制 Prompt";position:absolute;inset:0;display:grid;place-items:center;
+    font-size:14px;letter-spacing:.14em;color:#0b0d11;background:rgba(242,201,76,.88);opacity:0;
+    transition:opacity .18s;z-index:1}
+  .card:hover .thumb::after{opacity:1}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .row1{display:flex;align-items:baseline;gap:10px}
+  .name{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:21px;letter-spacing:.01em}
+  .dur{margin-left:auto;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .note{font-size:13.5px;color:var(--dim);line-height:1.6}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .tag{font-size:11px;color:#9fb0c6;background:#1b2230;border:1px solid #26303f;
+       padding:3px 8px;border-radius:6px}
+  .card.soon{cursor:default;border-style:dashed}
+  .card.soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
+  .card.soon .thumb::after{content:"输出拍摄包";background:rgba(139,151,168,.85)}
+  .soon-body{aspect-ratio:16/9;display:grid;place-content:center;gap:8px;text-align:center;
+             background:repeating-linear-gradient(45deg,#0d1117,#0d1117 10px,#0f141b 10px,#0f141b 20px)}
+  .soon-body b{font-size:18px;color:#4d5a6d}
+  .soon-body span{font-size:12.5px;color:#3d4756}
+
+  dialog{border:none;padding:0;background:transparent;max-width:min(900px,94vw);width:100%}
+  dialog::backdrop{background:rgba(4,6,9,.86);backdrop-filter:blur(6px)}
+  .panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .phead{padding:22px 24px 14px;border-bottom:1px solid var(--line);position:relative}
+  .ptitle{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:26px;margin:0 0 6px}
+  .pmeta{font-size:13px;color:var(--dim);line-height:1.7}
+  .pmeta b{color:var(--ink);font-weight:600}
+  .x{position:absolute;top:16px;right:16px;background:rgba(8,10,14,.9);border:1px solid var(--line);
+     color:var(--ink);width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:18px;line-height:1}
+  .pbody{padding:18px 24px 24px}
+  .field{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .field label{font-size:13px;color:var(--dim)}
+  .field input{flex:1;min-width:220px;background:#0f141b;border:1px solid var(--line);
+    color:var(--ink);padding:10px 12px;border-radius:9px;font-size:14px;outline:none}
+  .field input:focus{border-color:#3f7fd4}
+  textarea{width:100%;min-height:220px;background:#0f141b;border:1px solid var(--line);
+    color:#d7e0ec;padding:14px 16px;border-radius:11px;font-size:13px;line-height:1.75;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;outline:none}
+  textarea:focus{border-color:#3f7fd4}
+  .pfoot{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);background:var(--ink);color:#0b0d11;padding:10px 18px;
+    border-radius:9px;font-size:13px;cursor:pointer;transition:.18s}
+  .btn:hover{opacity:.88}
+  .btn.ghost{background:transparent;color:var(--dim)}
+  .btn.ghost:hover{color:var(--ink);border-color:#3a4658}
+  .hint{font-size:12px;color:var(--dim);margin-left:auto}
+  footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--dim);font-size:13px;line-height:1.8}
+  footer code{color:#9fb0c6;background:#141a22;padding:2px 6px;border-radius:5px;font-size:12px}
+  @media (max-width:720px){
+    h1{font-size:32px} .wrap{padding:0 18px} header{padding:38px 0 20px}
+    .stats{gap:22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">mathmv · Math Video Styles</div>
+    <h1>十六种样式，<em>十六条 Prompt</em></h1>
+    <p class="sub">点任意卡片改主题，实时生成可直接粘贴的 prompt。每条都已填好该样式的默认参数（时长、画幅、声轨、母带、确认门）；demo 全部 1080p30、−14±2 LUFS、黑帧 0 / 卡死 0。</p>
+    <div class="install">
+      <code>git clone https://github.com/cha3343954211/mathmv_v2.git ~/.dsh/skills/mathmv</code>
+      <code>~/.claude/skills/mathmv</code>
+    </div>
+    <div class="steps">
+      <span><b>1</b> 克隆到 skills 目录</span>
+      <span><b>2</b> 点卡片，改主题</span>
+      <span><b>3</b> 复制 prompt 粘给 agent</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>16</b><span>样式</span></div>
+      <div class="stat"><b>15</b><span>已成片</span></div>
+      <div class="stat"><b>−14±2</b><span>LUFS</span></div>
+      <div class="stat"><b>0</b><span>黑帧 / 卡死</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap inner">
+    <div class="chips" id="chips"></div>
+    <div class="grow"></div>
+    <input type="search" id="q" placeholder="搜索样式 / 标签 / 适用场景…" aria-label="搜索">
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>卡片与 prompt 由 <code>data/styles.json</code> 生成；样式说明见 <a href="../references/01-style-matrix.md">样式矩阵</a>，
+    执行卡在 <a href="../references/styles/">references/styles/</a>，研究笔记在 <a href="../docs/">docs/</a>。</p>
+    <p>第 15 种「访谈对谈」需要真人实拍，当前管线只输出拍摄包；02 玻璃板与 13 实景道具的样片是 CG 替身，已在交付说明中标注。</p>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <div class="panel">
+    <div class="phead">
+      <button class="x" id="close" aria-label="关闭">×</button>
+      <h2 class="ptitle" id="ptitle"></h2>
+      <div class="pmeta" id="pmeta"></div>
+    </div>
+    <div class="pbody">
+      <div class="field">
+        <label for="topic">主题</label>
+        <input id="topic" type="text" placeholder="把知识点写在这里">
+        <button class="btn ghost" id="reset">还原示例</button>
+      </div>
+      <textarea id="prompt" spellcheck="false"></textarea>
+      <div class="pfoot">
+        <button class="btn" id="copy">复制 Prompt</button>
+        <a class="btn ghost" id="film" href="#" target="_blank" rel="noopener" style="text-decoration:none">看样片</a>
+        <a class="btn ghost" id="card" href="#" target="_blank" rel="noopener" style="text-decoration:none">执行卡</a>
+        <span class="hint" id="hint"></span>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const STYLES = [
+ {
+  "no": "01",
+  "slug": "chalk",
+  "name": "粉笔推演",
+  "en": "Chalk-Derivation",
+  "group": "A",
+  "tagline": "一块黑板＝一个命题，一支粉笔＝一条逻辑线，全片只放大一次。",
+  "cost": "中",
+  "dur": "60–90 s",
+  "durText": "1:31",
+  "sound": "中文配音 + 极轻 BGM",
+  "film": "ep01_demo.mp4",
+  "poster": "poster_01.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-15.1",
+  "peak": "-1.4",
+  "status": "ready",
+  "tags": [
+   "语言推进",
+   "黑板",
+   "有口播"
+  ],
+  "when": [
+   "需要定义、符号与一条完整推导链的内容",
+   "考试导向、需要“人”来担保可信度的长逻辑链"
+  ],
+  "prompt": "用 mathmv 技能做「01 粉笔推演」一集。\n主题：{topic}\n规格：90 秒 · 1920×1080 · 30fps · 中文配音（zh-CN-YunxiNeural，rate=-6%）+ 极轻 BGM\n硬约束：一屏一命题；三色纪律（白/黄/朱红，一帧只有一个黄）；公式逐笔写；顿悟前真静音 ≥1.2 s；全片运镜只 1 次（15–18× 放大）。\n交付：13 拍台词表 → Manim 场景 → −14 LUFS 母带 + 九宫格 + 体检报告。\n先给拍表，我确认后再写代码。",
+  "topic": "为什么导数就是切线斜率"
+ },
+ {
+  "no": "02",
+  "slug": "lightboard",
+  "name": "玻璃板 Lightboard",
+  "en": "Lightboard",
+  "group": "A",
+  "tagline": "字发光、人可见：黑板靠粉笔质感，玻璃板靠“发光 + 在场”。",
+  "cost": "高",
+  "dur": "20–40 s",
+  "durText": "0:27",
+  "sound": "中文配音 + 极轻环境底",
+  "film": "ep12_lightboard.mp4",
+  "poster": "poster_02.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.5",
+  "peak": "-1.6",
+  "status": "ready",
+  "tags": [
+   "人格出镜",
+   "发光",
+   "有口播"
+  ],
+  "when": [
+   "需要“面对面”感的系统课，教师 IP 化",
+   "要让观众看到讲者的表情与手势"
+  ],
+  "prompt": "用 mathmv 技能做「02 玻璃板 Lightboard」一集。\n主题：{topic}\n规格：27 秒 · 1920×1080 · 30fps · 中文配音 + 极轻环境底\n硬约束：近黑底；字发光且比人亮；讲师侧身站字后、不挡当前行；4 行以内；写完退半步；玻璃下沿留一道反光。\n交付：站位表 → Manim 场景（没有真人时用剪影替身，并在交付说明里标注这是 CG 替身）→ −14 LUFS 母带。\n先给拍表，我确认后再写代码。",
+  "topic": "配方：补一个，还一个"
+ },
+ {
+  "no": "03",
+  "slug": "paper-pen",
+  "name": "纸笔演算",
+  "en": "Paper & Pen",
+  "group": "A",
+  "tagline": "桌面 + 暖纸 + 一只真的手：让“算给你看”变成“有人在你旁边算”。",
+  "cost": "低",
+  "dur": "30–40 s",
+  "durText": "0:33",
+  "sound": "中文配音 + 笔尖沙沙",
+  "film": "ep08_paper.mp4",
+  "poster": "poster_03.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.5",
+  "peak": "-1.8",
+  "status": "ready",
+  "tags": [
+   "语言推进",
+   "纸质",
+   "有口播"
+  ],
+  "when": [
+   "草稿式探索、错题复盘、“我也不知道答案”的悬念型内容",
+   "需要一个“正在被思考”的过程感"
+  ],
+  "prompt": "用 mathmv 技能做「03 纸笔演算」一集。\n主题：{topic}\n规格：33 秒 · 1920×1080 · 30fps · 中文配音 + 笔尖沙沙拟音\n硬约束：深灰桌面 + 暖白纸 + 投影三件套；手写入画；只加速不剪辑；保留涂改；结尾红笔圈结论。\n交付：5 拍拍表 → Manim 场景（俯拍版式）→ −14 LUFS 母带。\n先给拍表，我确认后再写代码。",
+  "topic": "1 ÷ 7 为什么永远除不完"
+ },
+ {
+  "no": "04",
+  "slug": "tablet",
+  "name": "平板录屏",
+  "en": "Tablet Screencast",
+  "group": "A",
+  "tagline": "白底三支笔，成本最低、可批量——排期里的基本盘。",
+  "cost": "低",
+  "dur": "25–35 s",
+  "durText": "0:30",
+  "sound": "中文配音 + 笔尖拟音",
+  "film": "ep14_tablet.mp4",
+  "poster": "poster_04.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.5",
+  "peak": "-1.6",
+  "status": "ready",
+  "tags": [
+   "语言推进",
+   "可批量",
+   "有口播"
+  ],
+  "when": [
+   "题解、作业讲评、需要高频更新的陪跑内容",
+   "预算只够 1 小时的批量生产"
+  ],
+  "prompt": "用 mathmv 技能做「04 平板录屏」一集。\n主题：{topic}\n规格：30 秒 · 1920×1080 · 30fps · 中文配音 + 笔尖拟音\n硬约束：纯白底；3 支笔色固定语义（蓝 / 橙 / 绿）；一屏一步；笔尖亮点跟随；答案换绿并下划线。\n交付：5 拍拍表 → Manim 场景 → −14 LUFS 母带；如需竖版，同一时间轴重排 9:16（底部 12% 不放答案）。\n先给拍表，我确认后再写代码。",
+  "topic": "一道方程，两条路"
+ },
+ {
+  "no": "05",
+  "slug": "intuition",
+  "name": "动画直觉流",
+  "en": "Animated Intuition",
+  "group": "B",
+  "tagline": "深底、连续变换、一个量一镜到底：把“看不见的结构”变成眼睛能看的东西。",
+  "cost": "中",
+  "dur": "30–45 s",
+  "durText": "0:35",
+  "sound": "中文配音 + 深色氛围",
+  "film": "ep03_wave.mp4",
+  "poster": "poster_05.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.6",
+  "peak": "-1.8",
+  "status": "ready",
+  "tags": [
+   "图形推进",
+   "连续变形",
+   "有口播"
+  ],
+  "when": [
+   "高维、连续、需要“顿悟”的概念首次引入",
+   "一个连续动作本身就能解释的定义"
+  ],
+  "prompt": "用 mathmv 技能做「05 动画直觉流」一集。\n主题：{topic}\n规格：35 秒 · 1920×1080 · 30fps · 中文配音 + 深色氛围\n硬约束：一个量一镜到底；双色语义固定；几何关系数值严格（相等就真相等）；变形 0.8–1.2 s 后留 0.9 s；不加无关运镜。\n交付：6 拍台词表 → Manim 场景 → −14 LUFS 母带。\n先给拍表，我确认后再写代码。",
+  "topic": "把圆周运动展开成波"
+ },
+ {
+  "no": "06",
+  "slug": "whiteboard",
+  "name": "白板动画",
+  "en": "Whiteboard Animation",
+  "group": "B",
+  "tagline": "一只手替你写：把“推导”变成“有人正在为你写”。",
+  "cost": "中",
+  "dur": "30–40 s",
+  "durText": "0:36",
+  "sound": "中文配音 + 马克笔拟音",
+  "film": "ep06_whiteboard.mp4",
+  "poster": "poster_06.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.5",
+  "peak": "-1.7",
+  "status": "ready",
+  "tags": [
+   "人格出镜",
+   "书写",
+   "有口播"
+  ],
+  "when": [
+   "概念科普、面向大众的第一次接触",
+   "需要亲切感与“正在生成”的过程感"
+  ],
+  "prompt": "用 mathmv 技能做「06 白板动画」一集。\n主题：{topic}\n规格：36 秒 · 1920×1080 · 30fps · 中文配音 + 马克笔拟音\n硬约束：纯白底；单色笔 + 红笔结论；手沿书写前沿移动、收笔必撤手；一行一停 0.6 s；不做黑场淡入。\n交付：5 拍拍表 → Manim 场景 → −14 LUFS 母带。\n先给拍表，我确认后再写代码。",
+  "topic": "为什么 0.999… = 1"
+ },
+ {
+  "no": "07",
+  "slug": "doodle",
+  "name": "速写涂鸦",
+  "en": "Doodle Scribble",
+  "group": "B",
+  "tagline": "抖动线条 + 划掉的错误 + 红圈：把“思维现场”直接拍下来。",
+  "cost": "低",
+  "dur": "20–30 s",
+  "durText": "0:26",
+  "sound": "中文配音（偏快）+ 笔尖沙沙",
+  "film": "ep10_doodle.mp4",
+  "poster": "poster_07.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.6",
+  "peak": "-1.8",
+  "status": "ready",
+  "tags": [
+   "语言推进",
+   "手绘",
+   "有口播"
+  ],
+  "when": [
+   "数学之美、趣味结构、创作者人格型内容",
+   "需要“我也在边想边画”的现场感"
+  ],
+  "prompt": "用 mathmv 技能做「07 速写涂鸦」一集。\n主题：{topic}\n规格：26 秒 · 1920×1080 · 30fps · 中文配音（语速偏快）+ 笔尖沙沙\n硬约束：米色纸 + 单色墨 + 红笔；线条保留抖动；允许红叉划错；必须留一条清晰骨架；一屏一条主结构。\n交付：5 拍拍表 → Manim 场景 → −14 LUFS 母带。\n先给拍表，我确认后再写代码。",
+  "topic": "偶数和自然数，哪个多"
+ },
+ {
+  "no": "08",
+  "slug": "rearrangement",
+  "name": "切拼流",
+  "en": "Proof by Rearrangement",
+  "group": "B",
+  "tagline": "把对象切成刚体小块、重排成另一个形状——变换本身就是证明，一句话都不用说。",
+  "cost": "中",
+  "dur": "30–45 s",
+  "durText": "0:36",
+  "sound": "零口播，剪切 / 纸片拟音",
+  "film": "ep02_demo.mp4",
+  "poster": "poster_08.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-15.7",
+  "peak": "-1.6",
+  "status": "ready",
+  "tags": [
+   "图形推进",
+   "零口播",
+   "静音可看"
+  ],
+  "when": [
+   "面积 / 体积 / 重排型证明（勾股、圆面积、球体积）",
+   "不等式与级数的几何版；需要静音播放、跨语言传播"
+  ],
+  "prompt": "用 mathmv 技能做「08 切拼流」一集。\n主题：{topic}\n规格：36 秒 · 1920×1080 · 30fps · 零口播（拟音当家）\n硬约束：8→16→32→64 块刚体扇形，只平移 / 旋转 / 翻转；块边严格共线（≤1 px）；交替两色编码相邻块；极限段真静音 ≥3 s；结尾卷回圆、结论留在原地。\n交付：Manim 场景 + 拟音事件表 + 320 kbps 母带 −14 LUFS；黑帧 / 卡死 0。\n先给六拍拍表，我确认后再写代码。",
+  "topic": "圆的面积为什么是 πr²"
+ },
+ {
+  "no": "09",
+  "slug": "parameter",
+  "name": "参数剧场",
+  "en": "Parameter Theater",
+  "group": "C",
+  "tagline": "固定坐标系 + 一个滑块：让参数自己演，观众只看“变了什么”。",
+  "cost": "中",
+  "dur": "25–35 s",
+  "durText": "0:27",
+  "sound": "零口播，滑块与纸面拟音",
+  "film": "ep04_parameter.mp4",
+  "poster": "poster_09.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.5",
+  "peak": "-2.1",
+  "status": "ready",
+  "tags": [
+   "数据推进",
+   "零口播",
+   "静音可看"
+  ],
+  "when": [
+   "函数族、轨迹、极值、优化",
+   "概率分布的形态变化"
+  ],
+  "prompt": "用 mathmv 技能做「09 参数剧场」一集。\n主题：{topic}\n规格：27 秒 · 1920×1080 · 30fps · 零口播（字幕承担结论）\n硬约束：固定坐标系；一次只动一个参数；实时读数常驻；跨临界值时静音 + 字幕；结尾家族合影。\n交付：5 拍拍表 → Manim 场景（或 Desmos 录屏版）→ −14 LUFS 母带。\n先给拍表，我确认后再写代码。",
+  "topic": "a 改变了什么（y = ax²）"
+ },
+ {
+  "no": "10",
+  "slug": "surface3d",
+  "name": "三维曲面",
+  "en": "3D Surface",
+  "group": "C",
+  "tagline": "把二元函数外化成能绕着看的物体：空间想象第一次可以被“围观”。",
+  "cost": "高",
+  "dur": "20–30 s",
+  "durText": "0:24",
+  "sound": "中文配音 + 低频铺底",
+  "film": "ep13_surface.mp4",
+  "poster": "poster_10.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.5",
+  "peak": "-1.9",
+  "status": "ready",
+  "tags": [
+   "图形推进",
+   "三维",
+   "有口播"
+  ],
+  "when": [
+   "多变量微积分、微分几何、拓扑直觉",
+   "“最陡上升”“梯度”“曲率”这类说不清的对象"
+  ],
+  "prompt": "用 mathmv 技能做「10 三维曲面」一集。\n主题：{topic}\n规格：24 秒 · 1920×1080 · 30fps · 中文配音 + 低频铺底\n硬约束：深空底 + 线框 + 一个高亮切片；转速 ≤0.012 rad/s；一次只转一个角度；必须有垂直投影与地面参照；箭头语义固定。\n交付：5 拍拍表 → Manim 三维场景 → −14 LUFS 母带（渲染 10–30 h，先给低分辨率预览确认）。\n先给拍表，我确认后再写代码。",
+  "topic": "梯度指向哪里"
+ },
+ {
+  "no": "11",
+  "slug": "split",
+  "name": "分屏对照",
+  "en": "Split-Screen Duel",
+  "group": "C",
+  "tagline": "左符号右图形，同一条节拍推进：让“式子的这一步”就是“图上的这一块”。",
+  "cost": "中",
+  "dur": "30–45 s",
+  "durText": "0:37",
+  "sound": "中文配音 + 轻 BGM",
+  "film": "ep05_split.mp4",
+  "poster": "poster_11.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.6",
+  "peak": "-1.8",
+  "status": "ready",
+  "tags": [
+   "图形推进",
+   "并置",
+   "有口播"
+  ],
+  "when": [
+   "代数—几何互译",
+   "两种解法对比、错解 vs 正解"
+  ],
+  "prompt": "用 mathmv 技能做「11 分屏对照」一集。\n主题：{topic}\n规格：37 秒 · 1920×1080 · 30fps · 中文配音 + 轻 BGM\n硬约束：左符号右图形；一行一个动作；两侧同拍；颜色合并必须同步；结论转黄加框。\n交付：6 拍拍表 → Manim 场景 → −14 LUFS 母带。\n先给拍表，我确认后再写代码。",
+  "topic": "(a+b)² 的两种读法"
+ },
+ {
+  "no": "12",
+  "slug": "branch",
+  "name": "互动分支",
+  "en": "Interactive Branching",
+  "group": "C",
+  "tagline": "先给路口、再走一条、最后回到路口：选择本身就是叙事。",
+  "cost": "中",
+  "dur": "25–35 s（单支线 ≤3 min）",
+  "durText": "0:27",
+  "sound": "中文配音 + 点击音",
+  "film": "ep11_branch.mp4",
+  "poster": "poster_12.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.5",
+  "peak": "-1.7",
+  "status": "ready",
+  "tags": [
+   "结构推进",
+   "分支",
+   "有口播"
+  ],
+  "when": [
+   "一题多解、错因诊断",
+   "面向自学者的探索型内容"
+  ],
+  "prompt": "用 mathmv 技能做「12 互动分支」一集。\n主题：{topic}\n规格：27 秒 · 1920×1080 · 30fps · 中文配音 + 点击音\n硬约束：3 张卡片开场；只走一条可见支线；点击波纹反馈；支线 ≤3 分钟；结尾回路口给对勾。\n交付：分支表（3 条支线各一句）+ 主线 Manim 场景 → −14 LUFS 母带。\n先给分支表与拍表，我确认后再写代码。",
+  "topic": "同一个问题，三条路"
+ },
+ {
+  "no": "13",
+  "slug": "props",
+  "name": "实景道具",
+  "en": "Physical Props",
+  "group": "D",
+  "tagline": "木桌、硬币、一只手：数得出来的东西，比讲得出来的东西可信。",
+  "cost": "中",
+  "dur": "25–35 s",
+  "durText": "0:30",
+  "sound": "中文配音 + 硬币 / 桌面拟音",
+  "film": "ep09_props.mp4",
+  "poster": "poster_13.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.6",
+  "peak": "-1.3",
+  "status": "ready",
+  "tags": [
+   "实物推进",
+   "道具",
+   "有口播"
+  ],
+  "when": [
+   "概率实验、组合计数",
+   "绳结拓扑、几何直觉"
+  ],
+  "prompt": "用 mathmv 技能做「13 实景道具」一集。\n主题：{topic}\n规格：30 秒 · 1920×1080 · 30fps · 中文配音 + 硬币 / 桌面拟音\n硬约束：木桌 + 真道具 + 手入画；每个动作有物理声；屏幕侧同步计数；结论落在“数据 vs 直觉”。\n交付：道具清单 + 5 拍拍表 → Manim 场景（CG 替代实拍时必须在交付说明里标注）→ −14 LUFS 母带。\n先给拍表与道具清单，我确认后再写代码。",
+  "topic": "抛 12 次，为什么不是正好一半"
+ },
+ {
+  "no": "14",
+  "slug": "cinematic",
+  "name": "电影科普",
+  "en": "Cinematic Explainer",
+  "group": "D",
+  "tagline": "遮幅 + 调色 + 大字：电影感来自语法，不来自素材。",
+  "cost": "高",
+  "dur": "30–45 s",
+  "durText": "0:33",
+  "sound": "中文配音 + 满配 BGM",
+  "film": "ep15_cinematic.mp4",
+  "poster": "poster_14.jpg",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "-14.5",
+  "peak": "-1.9",
+  "status": "ready",
+  "tags": [
+   "视觉推进",
+   "2.39:1",
+   "有口播"
+  ],
+  "when": [
+   "面向大众的数学惊奇",
+   "数学史、争议性问题、需要情绪先行"
+  ],
+  "prompt": "用 mathmv 技能做「14 电影科普」一集。\n主题：{topic}\n规格：33 秒 · 1920×1080 · 30fps · 中文配音 + 满配 BGM\n硬约束：2.39:1 遮幅画在内容之上；前 15 秒给冲突；冷暖对撞各管一种语义；转场交叉溶解；结尾只留一个符号。\n交付：6 拍拍表 → Manim CG 场景 → −14 LUFS 母带。\n先给拍表，我确认后再写代码。",
+  "topic": "无限旅馆"
+ },
+ {
+  "no": "15",
+  "slug": "conversation",
+  "name": "访谈对谈",
+  "en": "Conversation",
+  "group": "D",
+  "tagline": "卖的是“思考的节奏”：声音优先，画面只做最低限度切换。",
+  "cost": "—",
+  "dur": "8–12 min",
+  "durText": "未成片",
+  "sound": "双人同期声 + 极轻环境",
+  "film": "",
+  "poster": "",
+  "w": 1920,
+  "h": 1080,
+  "lufs": "—",
+  "peak": "—",
+  "status": "no-film",
+  "tags": [
+   "真人实拍",
+   "未成片"
+  ],
+  "when": [
+   "创作者 IP、数学文化",
+   "给硬核观众的第二层内容"
+  ],
+  "prompt": "用 mathmv 技能准备「15 访谈对谈」的拍摄包。\n主题：{topic}\n规格：8–12 分钟 · 双机位 · 领夹麦 · 暖色（3200–4000 K）\n硬约束：声音优先；画面只做最低限度切换；保留停顿；结尾必须落一个可复述的结论。\n交付：12 问问题清单 → 机位图与录音设置 → 剪辑点表 → 一条 30 秒切片脚本。\n先给问题清单与机位图，我确认后再排拍摄。",
+  "topic": "为什么要证明"
+ },
+ {
+  "no": "16",
+  "slug": "vertical",
+  "name": "竖屏钩子",
+  "en": "Vertical Hook",
+  "group": "D",
+  "tagline": "9:16 + 3 秒钩子 + 烧字幕：信息流只给你 1–3 秒。",
+  "cost": "中",
+  "dur": "15–60 s",
+  "durText": "0:17",
+  "sound": "零口播，转场拟音 + 烧字幕",
+  "film": "ep07_vertical.mp4",
+  "poster": "poster_16.jpg",
+  "w": 1080,
+  "h": 1920,
+  "lufs": "-14.5",
+  "peak": "-1.9",
+  "status": "ready",
+  "tags": [
+   "竖屏",
+   "零口播",
+   "静音可看"
+  ],
+  "when": [
+   "反直觉结论、单题技巧",
+   "“一分钟一个为什么”"
+  ],
+  "prompt": "用 mathmv 技能做「16 竖屏钩子」一集。\n主题：{topic}\n规格：16 秒 · 1080×1920 · 30fps · 零口播（烧字幕）\n硬约束：首帧即冲突；frame_width 改 4.5×8；字幕压进 4.2 单位宽；底部 12% 不放答案；单条 ≤60 秒只讲一个点。\n交付：4 拍拍表 → Manim 竖屏场景 → −14 LUFS 母带。\n先给拍表，我确认后再写代码。",
+  "topic": "负负得正，是转了两圈"
+ }
+];
+
+const GROUPS = [["all","全部"],["A","A 语言驱动"],["B","B 图形驱动"],["C","C 数据与交互"],["D","D 人格与实物"]];
+let state = { g:"all", q:"" };
+const grid = document.getElementById("grid");
+const chips = document.getElementById("chips");
+
+GROUPS.forEach(([k,label]) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = label; b.dataset.k = k;
+  b.setAttribute("aria-pressed", k === "all");
+  b.onclick = () => { state.g = k;
+    [...chips.children].forEach(c => c.setAttribute("aria-pressed", c.dataset.k === k));
+    render(); };
+  chips.appendChild(b);
+});
+
+document.getElementById("q").addEventListener("input", e => {
+  state.q = e.target.value.trim().toLowerCase(); render();
+});
+
+function costClass(c){ return c === "低" ? "low" : c === "中" ? "mid" : c === "高" ? "high" : ""; }
+
+function apply(){
+  let out = STYLES.filter(r => state.g === "all" || r.group === state.g);
+  if (state.q){
+    out = out.filter(r => (r.no + " " + r.name + " " + r.en + " " + r.tagline + " " +
+      r.tags.join(" ") + " " + r.when.join(" ")).toLowerCase().includes(state.q));
+  }
+  return out;
+}
+
+function card(r){
+  const el = document.createElement("article");
+  el.className = "card" + (r.status === "ready" ? "" : " soon");
+  const thumb = r.poster
+    ? `<div class="thumb"><img src="assets/${r.poster}" alt="${r.name} 画面" loading="lazy">
+         <span class="badge">${r.no}</span>
+         <span class="cost ${costClass(r.cost)}">${r.cost === "—" ? "—" : r.cost + "成本"}</span></div>`
+    : `<div class="soon-body"><b>尚未成片</b><span>需要相机 · 两个人 · 双机位</span></div>`;
+  el.innerHTML = `${thumb}
+    <div class="body">
+      <div class="row1"><span class="name">${r.name}</span><span class="dur">${r.durText}</span></div>
+      <div class="note">${r.tagline}</div>
+      <div class="tags">${r.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+    </div>`;
+  el.onclick = () => open(r);
+  return el;
+}
+
+function render(){
+  const list = apply();
+  grid.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  list.forEach(r => frag.appendChild(card(r)));
+  grid.appendChild(frag);
+}
+
+const dlg = document.getElementById("dlg");
+const ta = document.getElementById("prompt");
+const topic = document.getElementById("topic");
+let current = null;
+
+function fill(r, t){
+  return r.prompt.replace("{topic}", t && t.trim() ? t.trim() : r.topic);
+}
+
+function open(r){
+  current = r;
+  document.getElementById("ptitle").textContent = `${r.no} · ${r.name} · ${r.en}`;
+  document.getElementById("pmeta").innerHTML =
+    `<b>${r.durText}</b> · ${r.w}×${r.h} · 成本 ${r.cost} · ${r.sound}` +
+    (r.status === "ready" ? ` · 样片 <b>${r.lufs} LUFS</b> / 峰值 ${r.peak} dBFS` : " · 未成片（输出拍摄包）");
+  topic.value = r.topic;
+  ta.value = fill(r, r.topic);
+  const film = document.getElementById("film");
+  if (r.film){ film.href = "../out/" + r.film; film.style.display = ""; }
+  else { film.style.display = "none"; }
+  document.getElementById("card").href = "../references/styles/" + r.no + "-" + r.slug + ".md";
+  document.getElementById("hint").textContent = "";
+  dlg.showModal();
+}
+
+topic.addEventListener("input", () => { if (current) ta.value = fill(current, topic.value); });
+document.getElementById("reset").onclick = () => {
+  if (!current) return;
+  topic.value = current.topic; ta.value = fill(current, current.topic);
+};
+document.getElementById("copy").onclick = async () => {
+  const text = ta.value;
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById("hint").textContent = "已复制，去对话里粘贴即可";
+  } catch (err) {
+    ta.select(); document.execCommand("copy");
+    document.getElementById("hint").textContent = "已复制（兼容模式）";
+  }
+};
+document.getElementById("close").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && dlg.open) dlg.close(); });
+
+render();
+</script>
+</body>
+</html>

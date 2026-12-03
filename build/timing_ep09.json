@@ -1,0 +1,66 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-5%",
+  "pitch": "-3Hz",
+  "lead": 0.25,
+  "tail": 0.45,
+  "preroll": 0.3,
+  "post": 1.2,
+  "total": 29.468,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "桌上六枚硬币，抛出去。",
+      "file": "build\\vo_ep09\\b01.mp3",
+      "vo": 3.312,
+      "start": 0.3,
+      "dur": 4.012,
+      "speech_at": 0.55
+    },
+    {
+      "id": "b02",
+      "text": "落地，四正，两反。",
+      "file": "build\\vo_ep09\\b02.mp3",
+      "vo": 3.432,
+      "start": 4.312,
+      "dur": 4.132,
+      "speech_at": 4.562
+    },
+    {
+      "id": "b03",
+      "text": "再抛六枚，变成七正，五反。",
+      "file": "build\\vo_ep09\\b03.mp3",
+      "vo": 3.96,
+      "start": 8.444,
+      "dur": 5.46,
+      "speech_at": 8.694
+    },
+    {
+      "id": "b04",
+      "text": "比例在靠近一半。",
+      "file": "build\\vo_ep09\\b04.mp3",
+      "vo": 2.328,
+      "start": 13.904,
+      "dur": 3.028,
+      "speech_at": 14.154
+    },
+    {
+      "id": "b05",
+      "text": "但次数不会正好一半——它只是在靠近。",
+      "file": "build\\vo_ep09\\b05.mp3",
+      "vo": 4.464,
+      "start": 16.932,
+      "dur": 6.164,
+      "speech_at": 17.182
+    },
+    {
+      "id": "b06",
+      "text": "这就是频率和概率的区别。",
+      "file": "build\\vo_ep09\\b06.mp3",
+      "vo": 3.072,
+      "start": 23.096,
+      "dur": 5.172,
+      "speech_at": 23.346
+    }
+  ]
+}

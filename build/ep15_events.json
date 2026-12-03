@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "kind": "whoosh",
+      "t": 0.4
+    },
+    {
+      "kind": "slide",
+      "t": 15.598
+    },
+    {
+      "kind": "whoosh",
+      "t": 22.164
+    }
+  ]
+}

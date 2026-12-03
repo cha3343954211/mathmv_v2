@@ -1,0 +1,112 @@
+{
+  "events": [
+    {
+      "kind": "whoosh",
+      "t": 0.333
+    },
+    {
+      "kind": "shot_start",
+      "id": "01",
+      "t": 2.033
+    },
+    {
+      "kind": "whoosh",
+      "t": 2.033
+    },
+    {
+      "kind": "shot_end",
+      "t": 5.333
+    },
+    {
+      "kind": "shot_start",
+      "id": "02",
+      "t": 5.333
+    },
+    {
+      "kind": "whoosh",
+      "t": 5.333
+    },
+    {
+      "kind": "shot_end",
+      "t": 8.333
+    },
+    {
+      "kind": "shot_start",
+      "id": "03",
+      "t": 8.333
+    },
+    {
+      "kind": "whoosh",
+      "t": 8.333
+    },
+    {
+      "kind": "shot_end",
+      "t": 11.433
+    },
+    {
+      "kind": "shot_start",
+      "id": "04",
+      "t": 11.433
+    },
+    {
+      "kind": "whoosh",
+      "t": 11.433
+    },
+    {
+      "kind": "shot_end",
+      "t": 14.333
+    },
+    {
+      "kind": "shot_start",
+      "id": "05",
+      "t": 14.333
+    },
+    {
+      "kind": "whoosh",
+      "t": 14.333
+    },
+    {
+      "kind": "shot_end",
+      "t": 17.633
+    },
+    {
+      "kind": "shot_start",
+      "id": "06",
+      "t": 17.633
+    },
+    {
+      "kind": "whoosh",
+      "t": 17.633
+    },
+    {
+      "kind": "shot_end",
+      "t": 19.0
+    },
+    {
+      "kind": "shot_start",
+      "id": "07",
+      "t": 19.0
+    },
+    {
+      "kind": "tick",
+      "t": 20.1
+    },
+    {
+      "kind": "shot_end",
+      "t": 22.167
+    },
+    {
+      "kind": "shot_start",
+      "id": "08",
+      "t": 22.167
+    },
+    {
+      "kind": "whoosh",
+      "t": 22.167
+    },
+    {
+      "kind": "shot_end",
+      "t": 27.533
+    }
+  ]
+}

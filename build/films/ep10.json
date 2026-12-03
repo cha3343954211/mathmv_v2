@@ -1,0 +1,34 @@
+{
+  "video": "media/videos/ep10_doodle/1080p30/Ep10Doodle.mp4",
+  "out": "out/ep10_doodle.mp4",
+  "mix_wav": "build/mix_ep10.wav",
+  "voice": [
+    {
+      "file": "build\\vo_ep10\\b01.mp3",
+      "at": 0.47
+    },
+    {
+      "file": "build\\vo_ep10\\b02.mp3",
+      "at": 4.138
+    },
+    {
+      "file": "build\\vo_ep10\\b03.mp3",
+      "at": 9.03
+    },
+    {
+      "file": "build\\vo_ep10\\b04.mp3",
+      "at": 14.838
+    },
+    {
+      "file": "build\\vo_ep10\\b05.mp3",
+      "at": 19.226
+    }
+  ],
+  "events": "build/ep10_events.json",
+  "bgm_gain": 0.11,
+  "bgm_silence": [],
+  "target_lufs": -14.5,
+  "limiter": 0.85,
+  "fade_in": 0.25,
+  "fade_out": 0.0
+}

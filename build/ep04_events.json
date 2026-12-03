@@ -1,0 +1,29 @@
+{
+  "events": [
+    {
+      "kind": "drag",
+      "t": 4.2,
+      "note": "a:1.00->0.25"
+    },
+    {
+      "kind": "silent_start",
+      "t": 8.8,
+      "note": ""
+    },
+    {
+      "kind": "silent_end",
+      "t": 11.8,
+      "note": ""
+    },
+    {
+      "kind": "drag",
+      "t": 13.7,
+      "note": "a:0.00->-1.00"
+    },
+    {
+      "kind": "drag",
+      "t": 22.8,
+      "note": "a:-1.00->1.00"
+    }
+  ]
+}

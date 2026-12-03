@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "kind": "tick",
+      "t": 3.6
+    },
+    {
+      "kind": "whoosh",
+      "t": 10.233
+    },
+    {
+      "kind": "whoosh",
+      "t": 16.7
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "events": [
+    {
+      "kind": "clink",
+      "t": 1.38
+    },
+    {
+      "kind": "clink",
+      "t": 1.66
+    },
+    {
+      "kind": "clink",
+      "t": 1.94
+    },
+    {
+      "kind": "clink",
+      "t": 2.22
+    },
+    {
+      "kind": "clink",
+      "t": 2.5
+    },
+    {
+      "kind": "clink",
+      "t": 2.78
+    },
+    {
+      "kind": "clink",
+      "t": 4.54
+    },
+    {
+      "kind": "clink",
+      "t": 4.8
+    },
+    {
+      "kind": "clink",
+      "t": 5.06
+    },
+    {
+      "kind": "clink",
+      "t": 5.32
+    },
+    {
+      "kind": "clink",
+      "t": 5.58
+    },
+    {
+      "kind": "clink",
+      "t": 5.84
+    },
+    {
+      "kind": "clink",
+      "t": 9.347
+    },
+    {
+      "kind": "clink",
+      "t": 9.587
+    },
+    {
+      "kind": "clink",
+      "t": 9.827
+    },
+    {
+      "kind": "clink",
+      "t": 10.067
+    },
+    {
+      "kind": "clink",
+      "t": 10.307
+    },
+    {
+      "kind": "clink",
+      "t": 10.547
+    },
+    {
+      "kind": "clink",
+      "t": 11.607
+    },
+    {
+      "kind": "clink",
+      "t": 11.867
+    },
+    {
+      "kind": "clink",
+      "t": 12.127
+    },
+    {
+      "kind": "clink",
+      "t": 12.387
+    },
+    {
+      "kind": "clink",
+      "t": 12.647
+    },
+    {
+      "kind": "clink",
+      "t": 12.907
+    }
+  ]
+}

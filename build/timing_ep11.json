@@ -1,0 +1,57 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-3%",
+  "pitch": "-2Hz",
+  "lead": 0.22,
+  "tail": 0.42,
+  "preroll": 0.25,
+  "post": 1.1,
+  "total": 26.606,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "同一个问题，三条路。",
+      "file": "build\\vo_ep11\\b01.mp3",
+      "vo": 3.024,
+      "start": 0.25,
+      "dur": 3.664,
+      "speech_at": 0.47
+    },
+    {
+      "id": "b02",
+      "text": "先看第三条：递推。",
+      "file": "build\\vo_ep11\\b02.mp3",
+      "vo": 3.072,
+      "start": 3.914,
+      "dur": 3.712,
+      "speech_at": 4.134
+    },
+    {
+      "id": "b03",
+      "text": "加一个数，就多一层台阶。",
+      "file": "build\\vo_ep11\\b03.mp3",
+      "vo": 3.336,
+      "start": 7.626,
+      "dur": 4.776,
+      "speech_at": 7.846
+    },
+    {
+      "id": "b04",
+      "text": "堆到第 n 层，正好是 n 乘 n 加一，再除以二。",
+      "file": "build\\vo_ep11\\b04.mp3",
+      "vo": 4.968,
+      "start": 12.402,
+      "dur": 6.608,
+      "speech_at": 12.622
+    },
+    {
+      "id": "b05",
+      "text": "回到路口——另外两条路，也能走到同一个答案。",
+      "file": "build\\vo_ep11\\b05.mp3",
+      "vo": 4.656,
+      "start": 19.01,
+      "dur": 6.496,
+      "speech_at": 19.23
+    }
+  ]
+}
