@@ -62,6 +62,8 @@ Windows 下对应 `C:/Users/<you>/.dsh/skills/mathmv` 与 `C:/Users/<you>/.claud
 
 > 在线样式台：[`site/index.html`](site/index.html) —— 卡片式浏览 16 种样式，改主题实时生成 prompt，一键复制。
 
+![样式台：点卡片改主题，实时生成 prompt](site/assets/workbench.png)
+
 ## 16 种样式总表
 
 | # | 样式 | 组 | 成本 | 典型时长 | 声轨 | 样片 |
