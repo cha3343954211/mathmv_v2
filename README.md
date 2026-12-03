@@ -66,22 +66,22 @@ Windows 下对应 `C:/Users/<you>/.dsh/skills/mathmv` 与 `C:/Users/<you>/.claud
 
 | # | 样式 | 组 | 成本 | 典型时长 | 声轨 | 样片 |
 |---|---|---|---|---|---|---|
-| [01](references/styles/01-chalk.md) | **粉笔推演** | A | 中 | 60–90 s | 中文配音 + 极轻 BGM | [1:31](out/ep01_demo.mp4) |
-| [02](references/styles/02-lightboard.md) | **玻璃板 Lightboard** | A | 高 | 20–40 s | 中文配音 + 极轻环境底 | [0:27](out/ep12_lightboard.mp4) |
-| [03](references/styles/03-paper-pen.md) | **纸笔演算** | A | 低 | 30–40 s | 中文配音 + 笔尖沙沙 | [0:33](out/ep08_paper.mp4) |
-| [04](references/styles/04-tablet.md) | **平板录屏** | A | 低 | 25–35 s | 中文配音 + 笔尖拟音 | [0:30](out/ep14_tablet.mp4) |
-| [05](references/styles/05-intuition.md) | **动画直觉流** | B | 中 | 30–45 s | 中文配音 + 深色氛围 | [0:35](out/ep03_wave.mp4) |
-| [06](references/styles/06-whiteboard.md) | **白板动画** | B | 中 | 30–40 s | 中文配音 + 马克笔拟音 | [0:36](out/ep06_whiteboard.mp4) |
-| [07](references/styles/07-doodle.md) | **速写涂鸦** | B | 低 | 20–30 s | 中文配音（偏快）+ 笔尖沙沙 | [0:26](out/ep10_doodle.mp4) |
-| [08](references/styles/08-rearrangement.md) | **切拼流** | B | 中 | 30–45 s | 零口播，剪切 / 纸片拟音 | [0:36](out/ep02_demo.mp4) |
-| [09](references/styles/09-parameter.md) | **参数剧场** | C | 中 | 25–35 s | 零口播，滑块与纸面拟音 | [0:27](out/ep04_parameter.mp4) |
-| [10](references/styles/10-surface3d.md) | **三维曲面** | C | 高 | 20–30 s | 中文配音 + 低频铺底 | [0:24](out/ep13_surface.mp4) |
-| [11](references/styles/11-split.md) | **分屏对照** | C | 中 | 30–45 s | 中文配音 + 轻 BGM | [0:37](out/ep05_split.mp4) |
-| [12](references/styles/12-branch.md) | **互动分支** | C | 中 | 25–35 s（单支线 ≤3 min） | 中文配音 + 点击音 | [0:27](out/ep11_branch.mp4) |
-| [13](references/styles/13-props.md) | **实景道具** | D | 中 | 25–35 s | 中文配音 + 硬币 / 桌面拟音 | [0:30](out/ep09_props.mp4) |
-| [14](references/styles/14-cinematic.md) | **电影科普** | D | 高 | 30–45 s | 中文配音 + 满配 BGM | [0:33](out/ep15_cinematic.mp4) |
-| [15](references/styles/15-conversation.md) | **访谈对谈** | D | — | 8–12 min | 双人同期声 + 极轻环境 | 未成片 |
-| [16](references/styles/16-vertical.md) | **竖屏钩子** | D | 中 | 15–60 s | 零口播，转场拟音 + 烧字幕 | [0:17](out/ep07_vertical.mp4) |
+| [01](references/styles/01-chalk.md) | [**粉笔推演**](#p01) | A | 中 | 60–90 s | 中文配音 + 极轻 BGM | [1:31](out/ep01_demo.mp4) |
+| [02](references/styles/02-lightboard.md) | [**玻璃板 Lightboard**](#p02) | A | 高 | 20–40 s | 中文配音 + 极轻环境底 | [0:27](out/ep12_lightboard.mp4) |
+| [03](references/styles/03-paper-pen.md) | [**纸笔演算**](#p03) | A | 低 | 30–40 s | 中文配音 + 笔尖沙沙 | [0:33](out/ep08_paper.mp4) |
+| [04](references/styles/04-tablet.md) | [**平板录屏**](#p04) | A | 低 | 25–35 s | 中文配音 + 笔尖拟音 | [0:30](out/ep14_tablet.mp4) |
+| [05](references/styles/05-intuition.md) | [**动画直觉流**](#p05) | B | 中 | 30–45 s | 中文配音 + 深色氛围 | [0:35](out/ep03_wave.mp4) |
+| [06](references/styles/06-whiteboard.md) | [**白板动画**](#p06) | B | 中 | 30–40 s | 中文配音 + 马克笔拟音 | [0:36](out/ep06_whiteboard.mp4) |
+| [07](references/styles/07-doodle.md) | [**速写涂鸦**](#p07) | B | 低 | 20–30 s | 中文配音（偏快）+ 笔尖沙沙 | [0:26](out/ep10_doodle.mp4) |
+| [08](references/styles/08-rearrangement.md) | [**切拼流**](#p08) | B | 中 | 30–45 s | 零口播，剪切 / 纸片拟音 | [0:36](out/ep02_demo.mp4) |
+| [09](references/styles/09-parameter.md) | [**参数剧场**](#p09) | C | 中 | 25–35 s | 零口播，滑块与纸面拟音 | [0:27](out/ep04_parameter.mp4) |
+| [10](references/styles/10-surface3d.md) | [**三维曲面**](#p10) | C | 高 | 20–30 s | 中文配音 + 低频铺底 | [0:24](out/ep13_surface.mp4) |
+| [11](references/styles/11-split.md) | [**分屏对照**](#p11) | C | 中 | 30–45 s | 中文配音 + 轻 BGM | [0:37](out/ep05_split.mp4) |
+| [12](references/styles/12-branch.md) | [**互动分支**](#p12) | C | 中 | 25–35 s（单支线 ≤3 min） | 中文配音 + 点击音 | [0:27](out/ep11_branch.mp4) |
+| [13](references/styles/13-props.md) | [**实景道具**](#p13) | D | 中 | 25–35 s | 中文配音 + 硬币 / 桌面拟音 | [0:30](out/ep09_props.mp4) |
+| [14](references/styles/14-cinematic.md) | [**电影科普**](#p14) | D | 高 | 30–45 s | 中文配音 + 满配 BGM | [0:33](out/ep15_cinematic.mp4) |
+| [15](references/styles/15-conversation.md) | [**访谈对谈**](#p15) | D | — | 8–12 min | 双人同期声 + 极轻环境 | 未成片 |
+| [16](references/styles/16-vertical.md) | [**竖屏钩子**](#p16) | D | 中 | 15–60 s | 零口播，转场拟音 + 烧字幕 | [0:17](out/ep07_vertical.mp4) |
 
 > 组 A 语言驱动 · 组 B 图形驱动 · 组 C 数据与交互 · 组 D 人格与实物。
 > 样片列可直接点开播放；`未成片` 的 15 访谈对谈输出的是拍摄包，不是 Manim 工程。
@@ -438,6 +438,7 @@ python build/assemble_film.py build/films/ep03.json
 ```
 mathmv_v2/
 ├── SKILL.md                  ← 技能入口（宿主读这个）
+├── AGENTS.md                 给 coding agent 的最短路径
 ├── references/
 │   ├── 00-pipeline.md        五步流水线与命令
 │   ├── 01-style-matrix.md    决策树、组合配方、成本表
@@ -448,7 +449,7 @@ mathmv_v2/
 ├── build/                    流水线：配音 / 时间轴 / 纹理 / 装配 / 母带 + films 配置
 ├── out/                      18 个视频（15 部样式样片 + 竖屏重排 + 运镜字典）+ 九宫格 + 体检 + 图谱
 ├── site/                     样式台（改主题、复制 prompt、看样片）
-├── docs/                     原始研究文档（01–06）
+├── docs/                     原始研究文档（01–07）
 ├── data/styles.json          16 种样式的单一数据源
 └── tools/render_docs.py      由数据源重新生成 README / 样式卡 / 前端
 ```

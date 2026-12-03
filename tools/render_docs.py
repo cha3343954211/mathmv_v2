@@ -127,7 +127,7 @@ def table_rows() -> str:
     for s in STYLES:
         film = f"[{s['durText']}](out/{s['film']})" if s["film"] else "未成片"
         rows.append(
-            f"| [{s['no']}](references/styles/{s['no']}-{s['slug']}.md) | **{s['name']}** "
+            f"| [{s['no']}](references/styles/{s['no']}-{s['slug']}.md) | [**{s['name']}**](#p{s['no']}) "
             f"| {s['group']} | {s['cost']} | {s['dur']} | {s['sound']} | {film} |"
         )
     return "\n".join(rows)
@@ -316,6 +316,7 @@ python build/assemble_film.py build/films/ep03.json
 ```
 mathmv_v2/
 ├── SKILL.md                  ← 技能入口（宿主读这个）
+├── AGENTS.md                 给 coding agent 的最短路径
 ├── references/
 │   ├── 00-pipeline.md        五步流水线与命令
 │   ├── 01-style-matrix.md    决策树、组合配方、成本表
@@ -326,7 +327,7 @@ mathmv_v2/
 ├── build/                    流水线：配音 / 时间轴 / 纹理 / 装配 / 母带 + films 配置
 ├── out/                      18 个视频（15 部样式样片 + 竖屏重排 + 运镜字典）+ 九宫格 + 体检 + 图谱
 ├── site/                     样式台（改主题、复制 prompt、看样片）
-├── docs/                     原始研究文档（01–06）
+├── docs/                     原始研究文档（01–07）
 ├── data/styles.json          16 种样式的单一数据源
 └── tools/render_docs.py      由数据源重新生成 README / 样式卡 / 前端
 ```
